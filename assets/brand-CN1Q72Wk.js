@@ -1,0 +1,1 @@
+(function(){window.__BRAND={siteName:"منصة المحاسبة",sectionName:"ابتدائي",sectionFooter:"منصة المحاسبة · الثانية الثانوية · البكالوريا المصرية"};try{document.title=window.__BRAND.siteName}catch{}})();
