@@ -126,6 +126,7 @@
       var html = await stagePage(id || "prep", !!authed, q.get("g") || "");
       return "<style>" + CSS + "</style>" + html;
     };
+    if (/^#\/stage\//.test(location.hash || "") && typeof window.__render === "function") { setTimeout(function () { window.__render(); }, 60); }
   }
   install();
 })();
