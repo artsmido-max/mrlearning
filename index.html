@@ -8,20 +8,20 @@ body .ld-top{padding:20px 16px}
 img.sheet-mark{width:64px;height:64px;border:0;border-radius:8px;object-fit:cover;display:block}
 @media(max-width:820px){.ld-logo .ld-mk{width:64px;height:64px;border-radius:14px}body .ld-top{padding:10px 12px}
 .logo .mark-img{width:64px;height:64px;border-radius:14px}}
-/* stage colours: primary #c2410c / prep #15803d / sec #4f46e5 / acc #be123c */
-body .nav a[href="#/primary"]{color:#c2410c}
-body .nav a[href="#/stage/prep"]{color:#15803d}
-body .nav a[href="#/stage/sec"]{color:#4f46e5}
-body .nav a[href="#/stage/acc"]{color:#be123c}
-body .nav a[href="#/primary"].active{background:#c2410c;color:#fff}
-body .nav a[href="#/stage/prep"].active{background:#15803d;color:#fff}
-body .nav a[href="#/stage/sec"].active{background:#4f46e5;color:#fff}
-body .nav a[href="#/stage/acc"].active{background:#be123c;color:#fff}
 /* quiz option badges: keep the letter inside its badge, never clipped */
 .q .opt{overflow:hidden}
 .opt .k{width:24px;height:24px;min-width:24px;border-radius:8px;background:#e2e8f0;color:#0f172a;font-size:12.5px;line-height:1;display:grid;place-items:center;flex:0 0 auto}
 .opt .k::before{content:''}
 .q .opt>span:last-child{flex:1;min-width:0}
+/* stage colours (identity sheet): primary #FACC15/ink #3A2B00 · prep #FF5A1F/#3A0F00 · sec #F2B33D/#2A1500 · acc #F59E0B/#123B36 */
+body .nav a[href="#/primary"]{color:#3A2B00}
+body .nav a[href="#/stage/prep"]{color:#3A0F00}
+body .nav a[href="#/stage/sec"]{color:#2A1500}
+body .nav a[href="#/stage/acc"]{color:#123B36}
+body .nav a[href="#/primary"].active{background:#FACC15;color:#3A2B00}
+body .nav a[href="#/stage/prep"].active{background:#FF5A1F;color:#3A0F00}
+body .nav a[href="#/stage/sec"].active{background:#F2B33D;color:#2A1500}
+body .nav a[href="#/stage/acc"].active{background:#F59E0B;color:#123B36}
 </style>
   <script src="./assets/stage.js"></script>
 </head>
