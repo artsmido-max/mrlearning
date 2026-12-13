@@ -42,7 +42,7 @@
     + ".stg-back{display:inline-block;margin-bottom:12px;color:#0f766e;font-weight:800;text-decoration:none;font-size:13.5px}"
     + ".stg-cta{background:#fff;border:1px dashed #b9d7d2;border-radius:16px;padding:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px}"
     + ".stg-cta p{margin:0;font-size:13.5px;color:#5b7a93;flex:1;min-width:180px}"
-    + ".stg-empty{background:#fff;border:1px solid #e3edf5;border-radius:18px;padding:26px;text-align:center;color:#5b7a93}";
+    + ".stg-empty{background:#fff;border:1px solid #e3edf5;border-radius:18px;padding:26px;text-align:center;color:#5b7a93}.stg-soon{background:#fff;border:1px solid #e3edf5;border-radius:20px;padding:34px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}.stg-soon .stg-ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:var(--stt,#eef0ff);color:var(--st,#4f46e5)}.stg-soon b{font-size:19px;font-weight:900}.stg-soon p{margin:0;color:#5b7a93;font-size:14px;line-height:1.7;max-width:420px}";
 
   function api(q) {
     return fetch(SB + q, { headers: { apikey: KEY, Authorization: "Bearer " + KEY } }).then(function (r) { return r.json(); });
@@ -99,7 +99,7 @@
     var st = STAGES[stage] || STAGES.prep;
     var subs = (await api("subjects?select=id,slug,title,grade,term,description,status&status=eq.published&order=grade")) || [];
     subs = subs.filter(function (s) { return stageOf(s.grade) === stage || (stage === "primary" && st.rx.test(s.grade || "")); });
-    if (!subs.length) return wrap(stage, header(authed, stage)) + '<div class="stg-wrap"><div class="stg-empty">مفيش مواد منشورة في ' + st.label + " لسه.</div></div>";
+    if (!subs.length) return wrap(stage, header(authed, stage)) + '<div class="stg-wrap"><div class="stg-soon"><div class="stg-ico">✦</div><b>دروس ' + st.label + ' جاية قريب</b><p>إحنا بنجهّز المحتوى دلوقتي. سيب إيميلك وهنبلّغك أول ما يفتح.</p><a class="stg-btn p" href="#/login?mode=signup">سجّل وهنبلّغك</a></div></div>';
 
     if (subjId) {
       var s = subs.filter(function (x) { return x.id === subjId; })[0] || subs[0];
@@ -134,6 +134,22 @@
       + '<h1 class="stg-h1">' + st.label + '</h1><p class="stg-sub">اختار صفك وابدأ من الوحدة الأولى مجانًا.</p></div>'
       + '<div class="stg-grid">' + cards.join("") + "</div></div>";
   }
+
+
+  var GRADES = {
+    primary: ["أولى ابتدائي", "الثانية ابتدائي", "الثالثة ابتدائي", "الرابعة ابتدائي", "الخامسة ابتدائي", "السادسة ابتدائي"],
+    prep: ["الأول الإعدادي", "الثاني الإعدادي", "الثالث الإعدادي"],
+    sec: ["الأول الثانوي", "الثاني الثانوي", "الثالث الثانوي"],
+    acc: ["الثانية الثانوية — البكالوريا المصرية"]
+  };
+  document.addEventListener("change", function (ev) {
+    var t = ev.target;
+    if (!t || t.name !== "stage" || !t.form) return;
+    var g = t.form.querySelector('select[name="grade"]');
+    if (!g) return;
+    var list = GRADES[t.value] || [];
+    g.innerHTML = list.map(function (x) { return '<option value="' + x + '">' + x + "</option>"; }).join("");
+  });
 
   function install() {
     var L = window.__landing;
