@@ -214,7 +214,7 @@
         <div>
           <div class="eyebrow"><a href="#/subject/${e.subject_id}">${n(e.subject.title)}</a> · الوحدة ${e.unit.n}</div>
           <h1 class="h1">${n(e.title)}</h1>
-          <div class="sub">درس ${n(e.code)} · ${n(e.pages||"")} ${i.free?"· مفتوح مجانًا":""}
+          <div class="sub">درس ${n(e.code)}${e.pages?" · "+n(e.pages):""} ${i.free?"· مفتوح مجانًا":""}
             ${e.needs_teacher&&["teacher","admin"].indexOf(DB.auth.current().role)>=0?'<span class="chip amber" style="margin-inline-start:6px">محتاج مراجعة معلم — محتواه قليل والأسئلة أقل من 5</span>':""}</div>
         </div>
         <div class="spacer"></div>
