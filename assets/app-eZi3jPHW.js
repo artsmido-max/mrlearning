@@ -279,7 +279,7 @@
           </div>
           <div class="cap"><b style="color:#fff">${n(e.title||"فيديو الشرح")}</b><span>${n(e.duration||"")}</span>
           <span style="margin-inline-start:auto">${e.youtube_id?"يوتيوب غير مدرج":"مكان الفيديو — لسه فاضي"}</span></div>
-        </div>`).join(""):`<div class="video empty"><div class="frame"><div class="play">${f("film",18)}</div></div><div class="cap">مكان فيديو الشرح — المعلم بيرفعه لكل جزء</div></div>`}
+        </div>`).join(""):""}
       <div class="pill-row" style="margin-top:12px"><button class="btn btn-sm" data-act="open-comments" data-lesson="${a.id}" data-block="video" data-label="فيديو الشرح">💬 تعليقات على الفيديو</button></div>
       ${s?`<div class="sep"></div>
         <details><summary style="cursor:pointer;font-weight:800;font-size:13px">إضافة / تعديل فيديو الدرس</summary>
