@@ -21,7 +21,8 @@ img.sheet-mark{width:64px;height:64px;border:0;border-radius:8px;object-fit:cove
  body .ld-top{flex-wrap:wrap !important;gap:8px !important;padding:8px 12px !important;align-items:center !important}
  body .ld-top .ld-logo{order:1 !important;margin-inline-end:auto !important;font-size:14px !important;white-space:nowrap !important}
  body .ld-top .ld-btn:not(.ld-prlink){order:2 !important;flex:0 0 auto !important;min-height:38px !important;padding:0 12px !important;font-size:12.5px !important;white-space:nowrap !important}
- body .ld-top .ld-prlink{order:3 !important;flex:0 0 auto !important;min-height:36px !important;padding:0 10px !important;font-size:12.5px !important;white-space:nowrap !important}
+ body .ld-top::after{content:"";order:3;flex:0 0 100%;height:0}
+ body .ld-top .ld-prlink{order:4 !important;flex:1 1 0 !important;min-width:0 !important;min-height:36px !important;padding:0 8px !important;font-size:12.5px !important;white-space:nowrap !important;justify-content:center !important}
 }
 /* stage colours (identity sheet): primary #FACC15/ink #3A2B00 · prep #FF5A1F/#3A0F00 · sec #F2B33D/#2A1500 · acc #F59E0B/#123B36 */
 body .nav a[href="#/primary"]{color:#3A2B00}
