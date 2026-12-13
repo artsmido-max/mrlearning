@@ -206,7 +206,7 @@
                 ${e(h)?h.access==="free"&&!t.subscribed?'<span class="chip" style="font-size:10px">مجاني</span>':"":'<span class="badge">'+f("lock",11)+" مدفوع</span>"}
               </div>`).join("")}</div>`:""}
           </div>`}).join("")}
-      </div>`}async function W(a,t){const s=t&&t.get("s")||null,e=await DB.catalog.lesson(a,s);if(e.subject&&e.subject.slug==="math-primary-1")return __LOC.hash="#/primary-lesson/"+encodeURIComponent(e.code),"";DB.auth.current();const i=DB.access.check(e),d=`
+      </div>`}async function W(a,t){let s=t&&t.get("s")||null;if(s&&!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s)){try{const sl=await DB.catalog.subjects(),mm=(sl||[]).filter(function(x){return x.slug===s})[0];s=mm?mm.id:s}catch(e){}}const e=await DB.catalog.lesson(a,s);if(e.subject&&e.subject.slug==="math-primary-1")return __LOC.hash="#/primary-lesson/"+encodeURIComponent(e.code),"";DB.auth.current();const i=DB.access.check(e),d=`
       <div class="page-head">
         <div>
           <div class="eyebrow"><a href="#/subject/${e.subject_id}">${n(e.subject.title)}</a> · الوحدة ${e.unit.n}</div>
