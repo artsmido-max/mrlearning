@@ -353,7 +353,7 @@
         <form data-form="upload">
           <div class="grid g3">
             <div class="field"><label>اسم المادة</label><input name="title" placeholder="مثال: الاقتصاد" required></div>
-            <div class="field"><label>الصف</label><input name="grade" placeholder="الثانية الثانوية"></div>
+            <div class="field"><label>الصف</label><input name="grade" placeholder="الصف الدراسي"></div>
             <div class="field"><label>الترم</label><input name="term" placeholder="الترم الأول"></div>
           </div>
           <div class="grid g2">
@@ -377,7 +377,7 @@
         <form data-form="subject">
           <div class="grid g2">
             <div class="field"><label>اسم المادة</label><input name="title" placeholder="مثال: الاقتصاد" required></div>
-            <div class="field"><label>الصف</label><input name="grade" placeholder="الثانية الثانوية — البكالوريا المصرية"></div>
+            <div class="field"><label>الصف</label><input name="grade" placeholder="الصف الدراسي"></div>
             <div class="field"><label>الترم</label><input name="term" placeholder="الترم الأول"></div>
             <div class="field"><label>وصف قصير</label><input name="description" placeholder="عن المادة في سطر"></div>
           </div>
@@ -636,7 +636,7 @@
         <form data-form="admin-import">
           <div class="grid g3">
             <div class="field"><label>اسم المادة</label><input name="title" placeholder="مثال: الاقتصاد"></div>
-            <div class="field"><label>الصف</label><input name="grade" placeholder="الثانية الثانوية"></div>
+            <div class="field"><label>الصف</label><input name="grade" placeholder="الصف الدراسي"></div>
             <div class="field"><label>الترم</label><input name="term" placeholder="الترم الأول"></div>
           </div>
           <div class="grid g2">
