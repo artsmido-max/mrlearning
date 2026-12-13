@@ -75,7 +75,9 @@
     return fetch(SB + q, { headers: { apikey: KEY, Authorization: "Bearer " + KEY } }).then(function (r) { return r.json(); });
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
-  function ar(n) { return String(n == null ? "" : n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function arU(n){n=+n||0;if(n===1)return "\u0648\u062d\u062f\u0629 \u0648\u0627\u062d\u062f\u0629";if(n===2)return "\u0648\u062d\u062f\u062a\u0627\u0646";return (n>=3&&n<=10)? ar(n)+" \u0648\u062d\u062f\u0627\u062a" : ar(n)+" \u0648\u062d\u062f\u0629";}
+function arL(n){n=+n||0;if(n===1)return "\u062f\u0631\u0633 \u0648\u0627\u062d\u062f";if(n===2)return "\u062f\u0631\u0633\u0627\u0646";return (n>=3&&n<=10)? ar(n)+" \u062f\u0631\u0648\u0633" : ar(n)+" \u062f\u0631\u0633\u064b\u0627";}
+function ar(n) { return String(n == null ? "" : n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
 
   function tabStyle(k, active) {
     var st = STAGES[k];
@@ -121,8 +123,8 @@
     return '<div class="stg-card"><span class="stg-g">' + esc(s.grade) + "</span>"
       + '<h3 class="stg-t">' + esc(s.title) + "</h3>"
       + '<p class="stg-m">' + esc(s.description || "") + "</p>"
-      + '<div class="stg-row"><span class="stg-b stg-free">' + ar(units) + " وحدات</span>"
-      + '<span class="stg-b stg-free">' + ar(lessons.length) + " درس</span>"
+      + '<div class="stg-row"><span class="stg-b stg-free">' + arU(units)
+      + '<span class="stg-b stg-free">' + arL(lessons.length)
       + (free ? '<span class="stg-b stg-free">الوحدة الأولى مجانية</span>' : "") + "</div>"
       + '<div class="stg-row"><a class="stg-btn" style="background:' + STAGES[s._stage].p + ";border-color:" + STAGES[s._stage].p + ";color:" + STAGES[s._stage].ink + '" href="#/stage/' + s._stage + "?g=" + s.id + '">افتح الصف</a></div></div>';
   }

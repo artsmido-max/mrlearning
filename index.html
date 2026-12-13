@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mr.learning</title>  <script type="module" crossorigin src="./assets/index-BWmNLWhe.js"></script>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mr.learning</title>  <script type="module" crossorigin src="./assets/index-r2.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-KD7xt8HD.css"><link rel="icon" type="image/svg+xml" href="./img/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="./img/favicon-32.png">
 <style id="logo-mark">
 .ld-logo .ld-mk{width:88px;height:88px;display:block;flex:0 0 auto;border-radius:18px;object-fit:cover}
@@ -13,6 +13,16 @@ img.sheet-mark{width:64px;height:64px;border:0;border-radius:8px;object-fit:cove
 .opt .k{width:28px;height:28px;min-width:28px;border-radius:9px;background:#dbe3ec;color:#0b1220;font-size:17px;font-weight:800;line-height:1;padding-bottom:4px;box-sizing:border-box;display:grid;place-items:center;flex:0 0 auto}
 .opt .k::before{content:''}
 .q .opt>span:last-child{flex:1;min-width:0}
+
+/* math isolation: any numeric/symbolic run renders LTR and isolated */
+.mtx{direction:ltr;unicode-bidi:isolate;display:inline-block}
+/* mobile header: one tidy row for brand + auth, stage links on their own row */
+@media(max-width:560px){
+ body .ld-top{flex-wrap:wrap !important;gap:8px !important;padding:8px 12px !important;align-items:center !important}
+ body .ld-top .ld-logo{order:1 !important;margin-inline-end:auto !important;font-size:14px !important;white-space:nowrap !important}
+ body .ld-top .ld-btn:not(.ld-prlink){order:2 !important;flex:0 0 auto !important;min-height:38px !important;padding:0 12px !important;font-size:12.5px !important;white-space:nowrap !important}
+ body .ld-top .ld-prlink{order:3 !important;flex:0 0 auto !important;min-height:36px !important;padding:0 10px !important;font-size:12.5px !important;white-space:nowrap !important}
+}
 /* stage colours (identity sheet): primary #FACC15/ink #3A2B00 · prep #FF5A1F/#3A0F00 · sec #F2B33D/#2A1500 · acc #F59E0B/#123B36 */
 body .nav a[href="#/primary"]{color:#3A2B00}
 body .nav a[href="#/stage/prep"]{color:#3A0F00}
@@ -23,6 +33,6 @@ body .nav a[href="#/stage/prep"].active{background:#FF5A1F;color:#3A0F00}
 body .nav a[href="#/stage/sec"].active{background:#F2B33D;color:#2A1500}
 body .nav a[href="#/stage/acc"].active{background:#F59E0B;color:#123B36}
 </style>
-  <script src="./assets/stage.js"></script>
+  <script src="./assets/stage-r2.js"></script>
 </head>
 <body><div id="root"></div></body></html>
