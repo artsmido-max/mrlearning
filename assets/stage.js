@@ -5,9 +5,10 @@
   var SB = "https://gpqbaosupufrmgngdpzp.supabase.co/rest/v1/";
   var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdwcWJhb3N1cHVmcm1nbmdkcHpwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMTU3NzUsImV4cCI6MjExMTg5MTc3NX0.XVvTzUcSYI1ZTFMdq_NEZl0HOzO-ZtSL8s2FWpCC1tc";
   var STAGES = {
-    primary: { label: "ابتدائي", rx: /ابتدائ/ },
-    prep: { label: "إعدادي", rx: /إعداد/ },
-    sec: { label: "ثانوي", rx: /ثانو/ }
+    primary: { label: "ابتدائي", rx: /ابتدائ/, c: "#c2410c", t: "#fff3ea", ink: "#7c2d12" },
+    prep: { label: "إعدادي", rx: /إعداد/, c: "#15803d", t: "#e9f7ee", ink: "#14532d" },
+    sec: { label: "ثانوي", rx: /ثانو/, c: "#4f46e5", t: "#eef0ff", ink: "#312e81" },
+    acc: { label: "محاسبة", rx: /بكالوريا|محاسب/, c: "#be123c", t: "#ffe9ee", ink: "#881337" }
   };
   var CSS = ""
     + ".stg{min-height:100vh;background:#f4f8fb;color:#0b2a42;font-family:inherit}"
@@ -16,24 +17,24 @@
     + ".stg-sp{flex:1}"
     + ".stg-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:12px;border:1px solid #cfe0ec;background:#fff;color:#0b2a42;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}"
     + ".stg-btn.on{background:#0f766e;border-color:#0f766e;color:#fff}"
-    + ".stg-btn.p{background:#0f766e;border-color:#0f766e;color:#fff}"
+    + ".stg-btn.p{background:var(--st,#0f766e);border-color:var(--st,#0f766e);color:#fff}"
     + ".stg-wrap{max-width:1040px;margin:0 auto;padding:22px 16px 60px}"
-    + ".stg-hero{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;border-radius:20px;padding:26px 22px;margin-bottom:18px}"
+    + ".stg-hero{background:linear-gradient(135deg,var(--st,#0f766e),var(--st,#0f766e));color:#fff;border-radius:20px;padding:26px 22px;margin-bottom:18px}"
     + ".stg-chip{display:inline-block;background:#ffffff26;border:1px solid #ffffff4d;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800}"
     + ".stg-h1{margin:10px 0 6px;font-size:30px;font-weight:900;line-height:1.2}"
     + ".stg-sub{margin:0;font-size:14.5px;line-height:1.7;color:#e7fffb}"
     + ".stg-grid{display:grid;gap:14px;grid-template-columns:1fr}"
     + "@media(min-width:760px){.stg-grid{grid-template-columns:1fr 1fr}.stg-h1{font-size:34px}}"
-    + ".stg-card{background:#fff;border:1px solid #e3edf5;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 24px -22px #0b2a42}"
-    + ".stg-g{font-size:12.5px;font-weight:900;color:#0f766e;background:#e6f7f4;border-radius:999px;padding:4px 10px;display:inline-block;align-self:flex-start}"
+    + ".stg-card{border-top:5px solid var(--st,#0f766e);background:#fff;border-right:1px solid #e3edf5;border-bottom:1px solid #e3edf5;border-left:1px solid #e3edf5;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 24px -22px #0b2a42}"
+    + ".stg-g{font-size:12.5px;font-weight:900;color:var(--sti,#0f766e);background:var(--stt,#e6f7f4);border-radius:999px;padding:4px 10px;display:inline-block;align-self:flex-start}"
     + ".stg-t{font-size:18px;font-weight:900;margin:0}"
     + ".stg-m{font-size:13px;color:#5b7a93;margin:0}"
     + ".stg-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}"
     + ".stg-unit{background:#fff;border:1px solid #e3edf5;border-radius:18px;padding:16px;margin-bottom:14px}"
     + ".stg-uh{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:16px;font-weight:900}"
-    + ".stg-uh b{background:#0f766e;color:#fff;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:14px;flex:none}"
+    + ".stg-uh b{background:var(--st,#0f766e);color:#fff;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:14px;flex:none}"
     + ".stg-l{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#f7fbfd;border:1px solid #eaf3f9;margin-bottom:8px}"
-    + ".stg-c{font-size:12.5px;font-weight:900;color:#0b2a42;background:#e6f7f4;border-radius:8px;padding:3px 8px;flex:none}"
+    + ".stg-c{font-size:12.5px;font-weight:900;color:var(--sti,#0b2a42);background:var(--stt,#e6f7f4);border-radius:8px;padding:3px 8px;flex:none}"
     + ".stg-lt{flex:1;font-size:14px;font-weight:700}"
     + ".stg-b{font-size:11.5px;font-weight:900;border-radius:999px;padding:3px 9px;flex:none}"
     + ".stg-free{background:#e6f7f4;color:#0f766e}"
@@ -46,19 +47,41 @@
   function api(q) {
     return fetch(SB + q, { headers: { apikey: KEY, Authorization: "Bearer " + KEY } }).then(function (r) { return r.json(); });
   }
+  function stageOf(grade) {
+    if (/بكالوريا|محاسب/.test(grade || "")) return "acc";
+    if (/إعداد/.test(grade || "")) return "prep";
+    if (/ثانو/.test(grade || "")) return "sec";
+    if (/ابتدائ/.test(grade || "")) return "primary";
+    return "";
+  }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
   function ar(n) { return String(n == null ? "" : n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
 
   function header(authed, active) {
     if (authed) return "";
-    var tabs = ["primary", "prep", "sec"].map(function (k) {
+    var tabs = ["primary", "prep", "sec", "acc"].map(function (k) {
       var href = k === "primary" ? "#/primary" : "#/stage/" + k;
-      return '<a class="stg-btn' + (k === active ? " on" : "") + '" href="' + href + '">' + STAGES[k].label + "</a>";
+      var st = STAGES[k];
+      var style = k === active
+        ? "background:" + st.c + ";border-color:" + st.c + ";color:#fff"
+        : "background:" + st.t + ";border-color:" + st.c + ";color:" + st.ink;
+      return '<a class="stg-btn" style="' + style + '" href="' + href + '">' + st.label + "</a>";
     }).join("");
     return '<header class="stg-top"><a href="#/welcome"><img class="stg-mk" src="./img/logo-ref.png" alt="Mr.learning"></a>'
       + '<span class="stg-sp"></span>' + tabs
       + '<span class="stg-sp"></span>'
       + '<a class="stg-btn" href="#/login">دخول</a><a class="stg-btn p" href="#/login?mode=signup">حساب جديد</a></header>';
+  }
+
+  function wrap(stage, html) {
+    var st = STAGES[stage] || STAGES.prep;
+    try {
+      document.body.style.setProperty("--st", st.c);
+      document.body.style.setProperty("--stt", st.t);
+      document.body.style.setProperty("--sti", st.ink);
+      document.body.setAttribute("data-stage", stage);
+    } catch (e) {}
+    return html;
   }
 
   function subjectCard(s, units, lessons) {
@@ -75,8 +98,8 @@
   async function stagePage(stage, authed, subjId) {
     var st = STAGES[stage] || STAGES.prep;
     var subs = (await api("subjects?select=id,slug,title,grade,term,description,status&status=eq.published&order=grade")) || [];
-    subs = subs.filter(function (s) { return st.rx.test(s.grade || ""); });
-    if (!subs.length) return header(authed, stage) + '<div class="stg-wrap"><div class="stg-empty">مفيش مواد منشورة في ' + st.label + " لسه.</div></div>";
+    subs = subs.filter(function (s) { return stageOf(s.grade) === stage || (stage === "primary" && st.rx.test(s.grade || "")); });
+    if (!subs.length) return wrap(stage, header(authed, stage)) + '<div class="stg-wrap"><div class="stg-empty">مفيش مواد منشورة في ' + st.label + " لسه.</div></div>";
 
     if (subjId) {
       var s = subs.filter(function (x) { return x.id === subjId; })[0] || subs[0];
@@ -91,7 +114,7 @@
               + '<span class="stg-b ' + (l.access === "free" ? "stg-free" : "stg-paid") + '">' + (l.access === "free" ? "مجاني" : "مدفوع") + "</span></div>";
           }).join("") + "</div>";
       }).join("");
-      return header(authed, stage)
+      return wrap(stage, header(authed, stage))
         + '<div class="stg-wrap"><a class="stg-back" href="#/stage/' + stage + '">← كل صفوف ' + st.label + "</a>"
         + '<div class="stg-hero"><span class="stg-chip">' + esc(s.grade) + "</span><h1 class=\"stg-h1\">" + esc(s.title) + '</h1><p class="stg-sub">' + esc(s.description || "") + "</p></div>"
         + (body || '<div class="stg-empty">الوحدات بتتجهّز.</div>')
@@ -106,7 +129,7 @@
       var l = (await api("lesson_catalog?select=id,access&subject_id=eq." + sub.id)) || [];
       cards.push(subjectCard(sub, u.length, l));
     }
-    return header(authed, stage)
+    return wrap(stage, header(authed, stage))
       + '<div class="stg-wrap"><div class="stg-hero"><span class="stg-chip">رياضيات · ' + st.label + '</span>'
       + '<h1 class="stg-h1">' + st.label + '</h1><p class="stg-sub">اختار صفك وابدأ من الوحدة الأولى مجانًا.</p></div>'
       + '<div class="stg-grid">' + cards.join("") + "</div></div>";
