@@ -271,7 +271,7 @@
     </div>`}var nt={"1.1":["ماهية المحاسبة والمبادئ والأسس","6:15"],"1.2":["المعادلة المحاسبية وهيكل المركز المالي","5:08"],"1.3":["قاعدة القيد المزدوج وقواعد التسجيل","5:17"],"1.4":["ميزان المراجعة واكتشاف الأخطاء","5:30"],"1.5":["من ميزان المراجعة إلى الحسابات الختامية","5:35"],"1.6":["طريقة الإجابة التحليلية: الحكم - التفسير - الدليل","6:25"],"1.7":["سؤال JRE للوحدة الأولى وتطبيق تحليل المعاملات","6:39"],"1.8":["ورقة عمل: ميزان مراجعة منشأة سلمى","6:49"],"2.1":["قاعدة القيد المزدوج وتحليل المعاملة","6:12"],"2.2":["منطق المدين والدائن وتصنيف الحسابات","5:55"],"2.3":["حسابات الأستاذ وترحيل المعاملات","5:48"],"2.4":["ميزان المراجعة وأخطاؤه","5:51"],"2.5":["سؤال JRE للوحدة الثانية وحالة شركة النور","5:56"]},dt={"2.1":1,"2.2":1,"2.3":1,"2.4":1,"2.5":1};function lt(a){return'<div class="video" style="margin-bottom:12px"><video controls preload="metadata" playsinline style="width:100%;border-radius:12px;background:#000;display:block"'+(dt[String(a.code)]?' poster="./videos/lesson-'+String(a.code).replace(".","-")+'.jpg"':"")+' data-local-video="'+n(String(a.code))+'|'+n((a.subject&&a.subject.slug)||"")+'"></video><div class="cap"><b>'+n(a.title||"فيديو الشرح")+"</b><span></span></div></div>"}function ot(a){const t=a.media||[],s=DB.auth.current().role==="admin"||a.subject.owner_id===DB.auth.current().id;return`<div class="card pad">
       <h3 style="margin-bottom:10px">فيديوهات الشرح</h3>
       ${lt(a)}
-      ${t.length?t.map(e=>`
+      ${t.filter(function(e){return !!e.youtube_id}).length?t.filter(function(e){return !!e.youtube_id}).map(e=>`
         <div class="video ${e.youtube_id?"":"empty"}" style="margin-bottom:12px">
           <div class="frame">
             <span class="tag chip">${n(e.part||"شرح")}</span>
