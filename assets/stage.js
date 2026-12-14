@@ -10,7 +10,7 @@
     pencil: '<path d="M3 17.5 14.2 6.3l3.5 3.5L6.5 21H3v-3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 7.5 16.5 11" stroke="currentColor" stroke-width="1.8"/>',
     bulb: '<path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 19h5M10 21.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
     cap: '<path d="M2.5 8.5 12 4l9.5 4.5L12 13 2.5 8.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 10.7V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.3" fill="none" stroke="currentColor" stroke-width="1.8"/>',
-    scales: '<path d="M12 3v18M7 21h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 7h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 7 1.5 13h5L4 7zM20 7l-2.5 6h5L20 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
+    scales: '<path d="M12 3v18M7 21h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 7h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 7 1.5 13h5L4 7zM20 7l-2.5 6h5L20 7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
   };
 
   var STAGES = {
