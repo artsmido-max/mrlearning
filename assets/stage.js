@@ -139,7 +139,7 @@ function ar(n) { return String(n == null ? "" : n).replace(/[0-9]/g, function (d
         + '<div class="stg-wrap"><div class="stg-hero"><div class="stg-motif">' + icon(st.icon, 28, st.a) + "</div><div>"
         + '<h1 class="stg-h1">' + st.label + "</h1>"
         + '<p class="stg-sub">اختار صفك وابدأ من الوحدة الأولى مجانًا.</p></div></div>'
-        + '<div class="stg-soon"><div class="stg-ico">' + icon(st.icon, 28, st.ink) + "</div>"
+        + '<div class="stg-soon"><div class="stg-ico" style="background:' + st.p + ";color:" + st.ink + '">' + icon(st.icon, 28, st.ink) + "</div>"
         + "<b>دروس " + st.label + " جاية قريب</b>"
         + "<p>إحنا بنجهّز المحتوى دلوقتي. سجّل وهنبلّغك أول ما يفتح.</p>"
         + '<a class="stg-btn" style="background:' + st.p + ";border-color:" + st.p + ";color:" + st.ink + '" href="#/login?mode=signup">سجّل وهنبلّغك</a></div></div>';
