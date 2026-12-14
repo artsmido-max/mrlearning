@@ -608,16 +608,19 @@
       </div>`:c==="activity"?v=`<div class="card pad">
         <h3 style="margin-bottom:6px">آخر النشاط والمراجعة</h3>
         <p class="sub">آخر المواد بترتيب آخر تعديل — المعلم، التاريخ، الحالة. تقدر تعاينها كطالب، وتلغي النشر أو تؤرشف بسبب مكتوب بيتسجل في سجل التدقيق.</p>
-        ${n.length?`<div class="tbl-wrap"><table class="data">
-          <thead><tr><th>المادة</th><th>المعلم</th><th>آخر تعديل</th><th>الحالة</th><th>معاينة</th><th>إلغاء / أرشفة</th></tr></thead>
-          <tbody>${n.map(l=>`<tr>
-            <td><b>${i(l.title)}</b><div class="hint">${i(l.grade||"")} ${i(l.term||"")}</div></td>
-            <td>${i(l.owner||"—")}</td>
-            <td class="hint">${y(l.updated_at||l.created_at)}</td>
-            <td><span class="chip ${l.status==="published"?"green":l.status==="archived"?"red":"amber"}">${l.status==="published"?"منشورة":l.status==="archived"?"مؤرشفة":"مسودة"}</span></td>
-            <td><a class="b-btn" href="#/subject/${l.id}">معاينة</a></td>
-            <td><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><input name="reason" placeholder="سبب الإلغاء" style="min-width:110px;max-width:150px"><button class="b-btn" type="button" data-act="archive-subject" data-id="${l.id}" data-status="draft">إلغاء النشر</button><button class="b-btn" type="button" data-act="archive-subject" data-id="${l.id}" data-status="archived">أرشفة</button></div></td>
-          </tr>`).join("")}</tbody></table></div>`:'<div class="empty">مفيش نشاط لسه.</div>'}
+        ${n.length?`<div style="display:flex;flex-direction:column;gap:10px">${n.map(l=>`<div style="border:1px solid var(--line);border-radius:12px;padding:10px">
+            <div class="pill-row" style="justify-content:space-between;gap:8px">
+              <b style="font-size:14px">${i(l.title)}</b>
+              <span class="chip ${l.status==="published"?"green":l.status==="archived"?"red":"amber"}">${l.status==="published"?"منشورة":l.status==="archived"?"مؤرشفة":"مسودة"}</span>
+            </div>
+            <div class="hint" style="margin-top:4px">${i(l.grade||"")} ${i(l.term||"")} · ${i(l.owner||"—")} · ${y(l.updated_at||l.created_at)}</div>
+            <div class="pill-row" style="margin-top:8px;gap:6px;flex-wrap:wrap">
+              <a class="b-btn" href="#/subject/${l.id}">معاينة</a>
+              <input name="reason" placeholder="سبب الإلغاء / الأرشفة" style="flex:1;min-width:120px">
+              <button class="b-btn" type="button" data-act="archive-subject" data-id="${l.id}" data-status="draft">إلغاء النشر</button>
+              <button class="b-btn" type="button" data-act="archive-subject" data-id="${l.id}" data-status="archived">أرشفة</button>
+            </div>
+          </div>`).join("")}</div>`:'<div class="empty">مفيش نشاط لسه.</div>'}
       </div>
       <div class="card pad" style="margin-top:14px">
         <h3 style="margin-bottom:6px">إضافة مادة من ملف محوّل</h3>
