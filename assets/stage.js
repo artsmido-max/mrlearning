@@ -217,7 +217,7 @@ function ar(n) { return String(n == null ? "" : n).replace(/[0-9]/g, function (d
       if (name !== "stage") return orig.apply(L, arguments);
       var q = new URLSearchParams(((location.hash || "").split("?")[1]) || "");
       var html = await stagePage(id || "prep", !!authed, q.get("g") || "");
-      return "<style>" + CSS + "</style>" + html;
+      return "<style>" + CSS + "</style>" + '<div class="stg">' + html + "</div>";
     };
     if (/^#\/stage\//.test(location.hash || "") && typeof window.__render === "function") {
       setTimeout(function () { window.__render(); }, 60);
