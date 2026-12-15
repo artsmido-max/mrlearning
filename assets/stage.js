@@ -97,7 +97,7 @@ function ar(n) { return String(n == null ? "" : n).replace(/[0-9]/g, function (d
   }
   function header(authed, active) {
     var opts = ORDER.map(function (k) {
-      var href = k === "primary" ? "#/primary" : "#/stage/" + k;
+      var href = "#/stage/" + k;
       return '<a href="' + href + '"' + (k === active ? ' class="on"' : "") + ">" + STAGES[k].label + "</a>";
     }).join("");
     var cur = STAGES[active] || STAGES.prep;
