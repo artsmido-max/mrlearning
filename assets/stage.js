@@ -167,7 +167,11 @@ function ar(n) { return String(n == null ? "" : n).replace(/[0-9]/g, function (d
         if (!ls.length) return "";
         return '<div class="stg-unit"><h3 class="stg-uh"><b>' + ar(u.n || i + 1) + "</b>الوحدة " + ar(u.n || i + 1) + ": " + esc(u.title) + "</h3>"
           + ls.map(function (l) {
-            return '<a class="stg-l" href="#/lesson/' + s.id + '/' + encodeURIComponent(l.code) + '"><span class="stg-c">' + esc(l.code) + '</span><span class="stg-lt">' + esc(l.title) + "</span>"
+            /* الزائر ملهوش درس مباشر: اللينك بيوديه يسجّل بدل ما يرجع للرئيسية */
+            var href = authed
+              ? "#/lesson/" + s.id + "/" + encodeURIComponent(l.code)
+              : "#/login?mode=signup";
+            return '<a class="stg-l" href="' + href + '"><span class="stg-c">' + esc(l.code) + '</span><span class="stg-lt">' + esc(l.title) + "</span>"
               + '<span class="stg-b ' + (l.access === "free" ? "stg-free" : "stg-paid") + '">' + (l.access === "free" ? "مجاني" : "مدفوع") + "</span></a>";
           }).join("") + "</div>";
       }).join("");
