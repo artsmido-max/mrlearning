@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://artsmido-max.github.io/mrlearning/sitemap.xml

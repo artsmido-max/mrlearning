@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mr.learning — رجوع للصفحة الرئيسية</title>
+<style>html,body{margin:0;height:100%;background:#0A2E4A;color:#F4FAFF;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;display:grid;place-items:center;text-align:center}
+a{color:#FACC15}</style>
+<script>
+  /* GitHub Pages serves this file for any unknown path. The app routes on the hash,
+     so send the visitor back to the root and keep anything useful from the URL. */
+  (function () {
+    var base = '/mrlearning/';
+    var path = location.pathname.replace(/^\/mrlearning\//, '');
+    var target = base + (path && path !== '404.html' ? '#/' + path : '') + location.search + location.hash;
+    location.replace(target);
+  })();
+</script>
+</head>
+<body>
+  <div>
+    <h1 style="font-size:18px;margin:0 0 8px">الصفحة مش موجودة</h1>
+    <p style="margin:0"><a href="/mrlearning/">ارجع للصفحة الرئيسية</a></p>
+  </div>
+</body>
+</html>
